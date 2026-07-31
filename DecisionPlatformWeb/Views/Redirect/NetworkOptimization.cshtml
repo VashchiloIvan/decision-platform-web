@@ -1,0 +1,126 @@
+﻿@{
+	ViewData["Title"] = "Библиотека оптимизации на сетях";
+}
+
+<div class="container mt-4">
+	<h1 class="mb-4">Библиотека оптимизации на сетях</h1>
+
+	<div class="row">
+		<div class="col-md-8">
+			<div class="card">
+				<div class="card-header">
+					<h6 class="mb-0">Редактор графа</h6>
+					<small class="text-muted">Двойной клик - добавить узел | CTRL + перетащить от узла - создать связь</small>
+				</div>
+				<div class="card-body p-0">
+					<div id="cy" style="height: 500px; width: 100%; border: 1px solid #dee2e6;"></div>
+				</div>
+				<div class="card-footer d-flex justify-content-center gap-2 flex-wrap">
+					<button type="button" class="btn btn-sm" id="addNodeBtn">
+						Добавить узел
+					</button>
+					<button type="button" class="btn btn-sm" id="deleteSelectedBtn">
+						Удалить выбранное
+					</button>
+					<button type="button" class="btn btn-sm" id="clearGraphBtn">
+						Очистить всё
+					</button>
+					<button type="button" class="btn btn-sm" id="createLoopBtn">
+						Создать петлю на выбранном узле
+					</button>
+					@* <button type="button" class="btn btn-sm" id="loadExample1Btn">
+						Пример макс поток 1
+					</button>
+					<button type="button" class="btn btn-sm" id="loadExample2Btn">
+						Пример макс поток 2
+					</button>
+					<button type="button" class="btn btn-sm" id="loadExample4Btn">
+						Пример кратчайшая цепь 2
+					</button>
+					<button type="button" class="btn btn-sm" id="loadExample5Btn">
+						Пример ограниченная цепь 1
+					</button>
+					<button type="button" class="btn btn-sm" id="loadExample6Btn">
+						Пример ограниченная цепь 2
+					</button>
+					<button type="button" class="btn btn-sm" id="loadExample7Btn">
+						Пример макс цепь
+					</button> *@
+
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-4">
+			<div class="card">
+				<div class="card-header">
+					<h6 class="mb-0">Информация</h6>
+				</div>
+				<div class="card-body">
+					<div class="mb-3">
+						<label class="form-label small">Выделенный элемент</label>
+						<div id="selectedInfo" class="alert alert-secondary small p-2 mb-0">
+							Ничего не выбрано
+						</div>
+					</div>
+					<div id="edgeWeightPanel" style="display:none;">
+						<label class="form-label small">Вес дуги</label>
+						<input type="number" id="edgeWeight" class="form-control form-control-sm" step="1" value="1">
+						<button type="button" id="updateWeightBtn" class="btn btn-sm btn-primary mt-2 w-100">Обновить вес</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="card mt-3">
+				<div class="card-header">
+					<h6 class="mb-0">Матрица инициализации</h6>
+				</div>
+				<div class="card-body" id="matrixPreview" style="overflow-x: auto;">
+					<p class="text-muted text-center small">Нет данных</p>
+				</div>
+			</div>
+
+			<div class="card mt-3">
+				<div class="card-header">
+					<h6 class="mb-0">Параметры расчета</h6>
+				</div>
+				<div class="card-body">
+					<label class="form-label">Тип задачи</label>
+					<select class="form-select" id="taskTypeSelect" required>
+					</select>
+					<br />
+					<label class="form-label">Метод оптимизации</label>
+					<select class="form-select" id="methodSelect" required>
+					</select>
+					<button type="button" class="btn btn-primary w-100 mt-3" id="solveBtn">Решить задачу</button>
+					<button type="button" class="btn btn-warning w-100 mt-2" id="saveTaskBtn">Сохранить задачу</button>
+					<button type="button" class="btn btn-warning w-100 mt-2" id="loadTaskBtn">Загрузить задачу</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Модальное окно для результатов -->
+<div class="modal fade" id="resultModal" tabindex="-1">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Результат оптимизации</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body" id="resultContent">
+				Загрузка...
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+	@* <script src="https://unpkg.com/cytoscape-edgehandles@4.0.1/cytoscape-edgehandles.js"></script> *@
+	<script src="~/js/network_optimization.js"></script>
+}

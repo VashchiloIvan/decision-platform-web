@@ -42,6 +42,13 @@ public class RedirectController : Controller
         return View();
     }
 
+    public IActionResult NetworkOptimization()
+    {
+        _logger.LogInformation("Redirect: NetworkOptimization");
+        
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

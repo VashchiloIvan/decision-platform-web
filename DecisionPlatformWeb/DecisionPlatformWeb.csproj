@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
         <TargetFramework>net7.0</TargetFramework>
@@ -25,8 +25,11 @@
       <Reference Include="natural-uncertainty-csharp-api">
         <HintPath>..\..\natural-uncertainty-csharp-api\natural-uncertainty-csharp-api\bin\Debug\net7.0\natural-uncertainty-csharp-api.dll</HintPath>
       </Reference>
+      <Reference Include="NetworkOptimization-Lib">
+        <HintPath>..\..\..\NetworkOptimization-Lib\NetworkOptimization-Lib\bin\Debug\net7.0\NetworkOptimization-Lib.dll</HintPath>
+      </Reference>
       <Reference Include="PowerIndeces-Lib">
-        <HintPath>..\..\PowerIndeces-Lib\PowerIndeces-Lib\bin\Debug\net7.0\PowerIndeces-Lib.dll</HintPath>
+        <HintPath>..\..\PowerIndeces-Lib-master\PowerIndeces-Lib\bin\Debug\net7.0\PowerIndeces-Lib.dll</HintPath>
       </Reference>
     </ItemGroup>
 </Project>
