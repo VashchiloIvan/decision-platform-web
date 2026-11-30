@@ -42,7 +42,7 @@
             multiPoleMaxCircult = new MultiPoleMaxCircult(matrixInit);
             var result = multiPoleMaxCircult.run();
 
-            return result;
+            return result;//...
         }
 
         public MatrixList calculateNetworkOptimizationTask(string methodType)
